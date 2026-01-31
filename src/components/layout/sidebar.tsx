@@ -13,7 +13,8 @@ import {
   Calendar,
   Home,
   Sparkles,
-  Rocket
+  Rocket,
+  Newspaper
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -31,6 +32,11 @@ export function AppSidebar() {
       href: '/calendar',
       label: 'Calendar',
       icon: Calendar,
+    },
+    {
+      href: '/daily',
+      label: 'Daily Update',
+      icon: Newspaper,
     },
     {
       href: '/recommendations',
