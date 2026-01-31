@@ -99,4 +99,15 @@ export const planets: Planet[] = [
     distanceFromEarth: '4.3 billion km',
     moons: '14'
   },
+  {
+    id: 'pluto',
+    name: 'Pluto',
+    description: 'Once considered the ninth planet, Pluto is a dwarf planet in the Kuiper Belt, a ring of bodies beyond Neptune. It is a world of ice mountains and frozen plains.',
+    distanceFromSun: 39.5,
+    diameter: 2376,
+    orbitalPeriod: 90560,
+    color: 'bg-gray-300',
+    distanceFromEarth: '4.28 billion km',
+    moons: '5'
+  }
 ];
