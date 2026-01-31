@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "event-1",
+      "description": "A rocket launching into space",
+      "imageUrl": "https://images.unsplash.com/photo-1457365050282-c53d772ef8b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyb2NrZXQlMjBsYXVuY2h8ZW58MHx8fHwxNzY5ODY1MzU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rocket launch"
+    },
+    {
+      "id": "event-2",
+      "description": "Perseid meteor shower against a dark night sky",
+      "imageUrl": "https://images.unsplash.com/photo-1691972787739-a1947cef8bb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZXRlb3IlMjBzaG93ZXJ8ZW58MHx8fHwxNzY5ODY1MzYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meteor shower"
+    },
+    {
+      "id": "event-3",
+      "description": "The International Space Station orbiting Earth",
+      "imageUrl": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzcGFjZSUyMHN0YXRpb258ZW58MHx8fHwxNzY5Nzc0MDU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "space station"
+    },
+    {
+      "id": "event-4",
+      "description": "A total solar eclipse",
+      "imageUrl": "https://images.unsplash.com/photo-1712623171142-cc7e03c2fa4b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzb2xhciUyMGVjbGlwc2V8ZW58MHx8fHwxNzY5ODY1MzU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solar eclipse"
+    },
+    {
+      "id": "event-5",
+      "description": "The James Webb Space Telescope in deep space",
+      "imageUrl": "https://images.unsplash.com/photo-1706800695685-c82b21928d87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzcGFjZSUyMHRlbGVzY29wZXxlbnwwfHx8fDE3Njk4NjUzNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "space telescope"
+    },
+    {
+      "id": "event-6",
+      "description": "The planet Jupiter with its Great Red Spot",
+      "imageUrl": "https://images.unsplash.com/photo-1654263391025-4c4809a37f5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwbGFuZXQlMjBqdXBpdGVyfGVufDB8fHx8MTc2OTg2NTM1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "planet jupiter"
+    }
+  ]
 }
