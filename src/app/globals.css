@@ -138,3 +138,21 @@
 .day-with-event.rdp-day_selected:not(.rdp-day-outside)::after {
     background-color: hsl(var(--primary-foreground));
 }
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
+}

@@ -14,7 +14,8 @@ import {
   Home,
   Sparkles,
   Rocket,
-  Newspaper
+  Newspaper,
+  Orbit,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -43,6 +44,11 @@ export function AppSidebar() {
       label: 'For You',
       icon: Sparkles,
     },
+    {
+      href: '/solar-system',
+      label: 'Solar System',
+      icon: Orbit,
+    }
   ];
 
   return (
