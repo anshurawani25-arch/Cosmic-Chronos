@@ -30,11 +30,8 @@ export default function CalendarPage() {
                     modifiers={{
                         event: eventDays
                     }}
-                    modifiersStyles={{
-                        event: {
-                            color: 'hsl(var(--primary-foreground))',
-                            backgroundColor: 'hsl(var(--primary))',
-                        }
+                    modifiersClassNames={{
+                        event: 'day-with-event',
                     }}
                 />
             </CardContent>
