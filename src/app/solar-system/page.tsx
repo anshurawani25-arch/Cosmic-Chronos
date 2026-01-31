@@ -2,14 +2,14 @@
 import { useState } from 'react';
 import { planets, Planet } from '@/lib/planets';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { Orbit, Diameter, ArrowRightLeft, Moon } from 'lucide-react';
+import { Orbit, Diameter, ArrowRightLeft, Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function SolarSystemPage() {
   const [selectedPlanet, setSelectedPlanet] = useState<Planet | null>(planets[2]); // Default to Earth
 
   const maxOrbit = 320; // max radius in pixels for the largest orbit
-  const visualScalePower = 0.3; // Adjusted for better visual separation of inner planets
+  const visualScalePower = 0.2; // Adjusted for better visual separation of inner planets
   const maxDistance = Math.max(...planets.map(p => Math.pow(p.distanceFromSun, visualScalePower)));
 
   return (
@@ -22,7 +22,7 @@ export default function SolarSystemPage() {
 
         {planets.map((planet, index) => {
           const orbitSize = (Math.pow(planet.distanceFromSun, visualScalePower) / maxDistance) * maxOrbit * 2;
-          const planetSize = Math.max(8, Math.log2(planet.diameter / 1000) * 4);
+          const planetSize = Math.max(10, Math.log2(planet.diameter / 1000) * 5);
           const animationDuration = planet.orbitalPeriod / 50; // Slowed down for better visualization
 
           return (
@@ -74,6 +74,10 @@ export default function SolarSystemPage() {
               <CardDescription>{selectedPlanet.description}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-muted-foreground"><Sun className="w-4 h-4 text-primary" /> Distance from Sun</div>
+                    <span className="font-medium">{selectedPlanet.distanceFromSun} AU</span>
+                </div>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-muted-foreground"><Orbit className="w-4 h-4 text-primary" /> Orbital Period</div>
                     <span className="font-medium">{selectedPlanet.orbitalPeriod.toLocaleString()} Earth days</span>
