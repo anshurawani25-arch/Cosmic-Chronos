@@ -5,40 +5,58 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Orbit, Diameter, ArrowRightLeft, Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+// Visually pleasing but not scientifically accurate orbit and size parameters
+const visualParams = [
+    { id: 'mercury', orbit: 80, size: 8, speed: 20 },
+    { id: 'venus', orbit: 120, size: 14, speed: 35 },
+    { id: 'earth', orbit: 170, size: 15, speed: 50 },
+    { id: 'mars', orbit: 220, size: 10, speed: 95 },
+    { id: 'jupiter', orbit: 320, size: 30, speed: 200 },
+    { id: 'saturn', orbit: 450, size: 26, speed: 350 },
+    { id: 'uranus', orbit: 560, size: 20, speed: 450 },
+    { id: 'neptune', orbit: 650, size: 19, speed: 550 },
+    { id: 'pluto', orbit: 720, size: 6, speed: 650 },
+];
+
 export default function SolarSystemPage() {
   const [selectedPlanet, setSelectedPlanet] = useState<Planet | null>(planets[2]); // Default to Earth
 
-  const maxOrbit = 320; // max radius in pixels for the largest orbit
-  const visualScalePower = 0.2; // Adjusted for better visual separation of inner planets
-  const maxDistance = Math.max(...planets.map(p => Math.pow(p.distanceFromSun, visualScalePower)));
+  const maxOrbitSize = Math.max(...visualParams.map(p => p.orbit));
+  const containerSize = maxOrbitSize + 50;
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 items-start">
-      <div className="relative w-full lg:w-2/3 h-[500px] lg:h-[700px] flex items-center justify-center">
+    <div className="flex flex-col xl:flex-row gap-8 items-start w-full">
+      <div 
+        className="relative flex items-center justify-center w-full min-h-[400px] md:min-h-[750px]"
+        style={{
+            height: `${containerSize}px`
+        }}
+      >
         {/* Sun */}
         <div className="w-16 h-16 bg-yellow-400 rounded-full shadow-[0_0_50px_10px_#fef08a] z-10 flex items-center justify-center text-black font-bold">
             Sun
         </div>
 
-        {planets.map((planet, index) => {
-          const orbitSize = (Math.pow(planet.distanceFromSun, visualScalePower) / maxDistance) * maxOrbit * 2;
-          const planetSize = Math.max(10, Math.log2(planet.diameter / 1000) * 5);
-          const animationDuration = planet.orbitalPeriod / 50; // Slowed down for better visualization
+        {planets.map((planet) => {
+          const params = visualParams.find(p => p.id === planet.id);
+          if (!params) return null;
+
+          const { orbit, size, speed } = params;
 
           return (
             <div
               key={planet.id}
               className="absolute border border-dashed border-white/20 rounded-full"
               style={{
-                width: `${orbitSize}px`,
-                height: `${orbitSize}px`,
-                animation: `spin ${animationDuration}s linear infinite`,
+                width: `${orbit}px`,
+                height: `${orbit}px`,
+                animation: `spin ${speed}s linear infinite`,
               }}
             >
               <div
                 className="absolute top-1/2 -translate-y-1/2 cursor-pointer group"
                 style={{
-                  left: `-${planetSize / 2}px`,
+                  left: `-${size / 2}px`,
                 }}
                 onClick={() => setSelectedPlanet(planet)}
               >
@@ -48,13 +66,13 @@ export default function SolarSystemPage() {
                         planet.color,
                     )}
                     style={{
-                        width: `${planetSize}px`,
-                        height: `${planetSize}px`,
-                        animation: `spin-reverse ${animationDuration}s linear infinite`,
+                        width: `${size}px`,
+                        height: `${size}px`,
+                        animation: `spin-reverse ${speed}s linear infinite`,
                         boxShadow: selectedPlanet?.id === planet.id ? `0 0 15px 3px hsl(var(--primary))` : 'none'
                     }}
                 />
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 text-xs bg-card border border-border rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 text-xs bg-card border border-border rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
                     {planet.name}
                 </span>
               </div>
@@ -63,7 +81,7 @@ export default function SolarSystemPage() {
         })}
       </div>
 
-      <div className="w-full lg:w-1/3 lg:sticky lg:top-24">
+      <div className="w-full xl:w-1/3 xl:sticky xl:top-24">
         {selectedPlanet ? (
           <Card className="bg-card/70 backdrop-blur-sm">
             <CardHeader>
