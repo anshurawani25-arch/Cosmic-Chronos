@@ -9,7 +9,8 @@ export default function SolarSystemPage() {
   const [selectedPlanet, setSelectedPlanet] = useState<Planet | null>(planets[2]); // Default to Earth
 
   const maxOrbit = 320; // max radius in pixels for the largest orbit
-  const maxDistance = Math.max(...planets.map(p => p.distanceFromSun));
+  const visualScalePower = 0.5;
+  const maxDistance = Math.max(...planets.map(p => Math.pow(p.distanceFromSun, visualScalePower)));
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 items-start">
@@ -20,7 +21,7 @@ export default function SolarSystemPage() {
         </div>
 
         {planets.map((planet, index) => {
-          const orbitSize = (planet.distanceFromSun / maxDistance) * maxOrbit * 2;
+          const orbitSize = (Math.pow(planet.distanceFromSun, visualScalePower) / maxDistance) * maxOrbit * 2;
           const planetSize = Math.max(8, Math.log2(planet.diameter / 1000) * 4);
           const animationDuration = planet.orbitalPeriod / 100;
 
@@ -86,7 +87,7 @@ export default function SolarSystemPage() {
                     <span className="font-medium">{selectedPlanet.distanceFromEarth}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-muted-foreground"><Moon className="w-4 h-4 text-primary" /> Known Moons</div>
+                    <div className="flex items-center gap-2 text-muted-foreground"><Moon className="w-4 h-4 text-primary" /> Moons</div>
                     <span className="font-medium">{selectedPlanet.moons}</span>
                 </div>
             </CardContent>
