@@ -16,6 +16,7 @@ import {
   Rocket,
   Newspaper,
   Orbit,
+  Shapes,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -48,6 +49,11 @@ export function AppSidebar() {
       href: '/solar-system',
       label: 'Solar System',
       icon: Orbit,
+    },
+    {
+      href: '/constellations',
+      label: 'Constellations',
+      icon: Shapes,
     }
   ];
 

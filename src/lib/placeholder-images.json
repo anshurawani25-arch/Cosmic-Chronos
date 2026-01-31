@@ -35,6 +35,30 @@
       "description": "The planet Jupiter with its Great Red Spot",
       "imageUrl": "https://images.unsplash.com/photo-1654263391025-4c4809a37f5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwbGFuZXQlMjBqdXBpdGVyfGVufDB8fHx8MTc2OTg2NTM1OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "planet jupiter"
+    },
+    {
+      "id": "constellation-orion",
+      "description": "The Orion constellation in the night sky",
+      "imageUrl": "https://images.unsplash.com/photo-1599395379545-a74a1f33a6e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvcmlvbiUyMGNvbnN0ZWxsYXRpb258ZW58MHx8fHwxNzcwMDgzMjU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "orion constellation"
+    },
+    {
+      "id": "constellation-ursa-major",
+      "description": "The Ursa Major constellation and the Big Dipper",
+      "imageUrl": "https://images.unsplash.com/photo-1534237937643-a5c68d2764a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx1cnNhJTIwbWFqb3J8ZW58MHx8fHwxNzcwMDgzMjk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ursa major"
+    },
+    {
+      "id": "constellation-cassiopeia",
+      "description": "The W-shaped Cassiopeia constellation",
+      "imageUrl": "https://images.unsplash.com/photo-1634902998781-3c08c8f828a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXNzaW9wZWlhJTIwY29uc3RlbGxhdGlvbnxlbnwwfHx8fDE3NzAwODMyOTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cassiopeia constellation"
+    },
+    {
+      "id": "constellation-scorpius",
+      "description": "The Scorpius constellation with the star Antares",
+      "imageUrl": "https://images.unsplash.com/photo-1628373305463-5439a8385618?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY29ycGl1cyUyMGNvbnN0ZWxsYXRpb258ZW58MHx8fHwxNzcwMDgzMzAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scorpius constellation"
     }
   ]
 }
