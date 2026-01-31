@@ -14,8 +14,8 @@ type EventCardProps = {
 
 export function EventCard({ event, image }: EventCardProps) {
   return (
-    <Link href={`/events/${event.id}`} className="group">
-      <Card className="h-full flex flex-col transition-all duration-300 ease-in-out group-hover:border-primary group-hover:shadow-lg group-hover:shadow-primary/20 group-hover:-translate-y-1">
+    <Link href={`/events/${event.id}`} className="group [perspective:1000px]">
+      <Card className="h-full flex flex-col transition-all duration-300 ease-in-out group-hover:border-primary group-hover:shadow-2xl group-hover:shadow-primary/25 [transform-style:preserve-3d] group-hover:[transform:rotateY(-8deg)_rotateX(4deg)]">
         <CardHeader className="p-0">
           {image && (
             <div className="relative h-48 w-full overflow-hidden rounded-t-lg">
@@ -29,7 +29,7 @@ export function EventCard({ event, image }: EventCardProps) {
             </div>
           )}
         </CardHeader>
-        <CardContent className="flex-1 p-4">
+        <CardContent className="flex-1 p-4 bg-card">
           <div className="flex justify-between items-center mb-2">
             <Badge variant="secondary" className="capitalize">
               {event.type.replace('-', ' ')}
@@ -39,7 +39,7 @@ export function EventCard({ event, image }: EventCardProps) {
           <CardTitle className="font-headline text-xl mb-2">{event.title}</CardTitle>
           <p className="text-muted-foreground line-clamp-2">{event.description}</p>
         </CardContent>
-        <CardFooter className="p-4 pt-0">
+        <CardFooter className="p-4 pt-0 bg-card rounded-b-lg">
             <p className="text-sm text-muted-foreground font-medium">
                 {format(new Date(event.date), 'EEE, MMM d, yyyy \'at\' h:mm a')}
             </p>
